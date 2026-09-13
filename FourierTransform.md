@@ -21,6 +21,7 @@ $F(x)$ represents the Fourier Transform for the frequency $x$. $f(t)$ is our sam
 
 ## Complex Exponentials
 Euler's formula states:
+
 $$
 e^{i \theta} = \cos(\theta) + i \sin(\theta)
 $$
