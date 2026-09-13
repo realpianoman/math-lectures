@@ -139,7 +139,7 @@ And
 $$y = g^x \;\pmod{p}$$
 
 Therefore if
-$$Cy = g^s$$
+$$Cy = g^s \;\pmod{p}$$
 Peggy has successfully passed for this scenario.
 
 #### Important thing
