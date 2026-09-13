@@ -175,7 +175,7 @@ $$r = 11$$
 She computes $C$,
 $$
 C = g^r \;\pmod{p} \\
-C = 3^11 \;\pmod{7} \\
+C = 3^{11} \;\pmod{7} \\
 C = 177147 \;\pmod{7} \\
 C = 5
 $$
@@ -190,12 +190,16 @@ $$
 If he asks for $(x + r) \bmod\;(p - 1)$ she gives:
 $$
 (x + r) \bmod\;(p - 1) \\
-(5 + 11) \bmod\;(2) \\
-(16) \bmod 2 \\
-0
+(5 + 11) \bmod\;(6) \\
+(16) \bmod 6 \\
+4
 $$
 
 He calculates $C \cdot y$ and sees if it matches:
 $$
-C \cdot y = 5 \cdot 5
+C \cdot y \equiv g^s \;\pmod{p} \\
+5 \cdot 5 \equiv 3^4 \;\pmod{7} \\
+25 \equiv 81 \;\pmod{7} \\
+4 = 4 \\
 $$
+Therefore, it has been proven true. They can repeat these rounds over and over and have a high likelihood that Peggy does truly know $x$.
