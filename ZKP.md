@@ -34,12 +34,13 @@ The setup goes as follows, $A$ holds out one of the two balls in front. $B$ is a
 
 One trial alone doesn't prove it but the odds can get low after stacking trials.
 
-$$
-\left(\frac{1}{2}\right) = 0.5 = 50\% \\
-\left(\frac{1}{2}\right)^4 = 0.0625 = 6.25\% \\
-\left(\frac{1}{2}\right)^{10} = 0.0009765 \approx 0.09765\% \\
-\left(\frac{1}{2}\right)^{20} \approx 9.5367 \cdot 10^{-7} \approx 0.00009536743\%
-$$
+$$\left(\frac{1}{2}\right) = 0.5 = 50\% $$
+
+$$\left(\frac{1}{2}\right)^4 = 0.0625 = 6.25\% $$
+
+$$\left(\frac{1}{2}\right)^{10} = 0.0009765 \approx 0.09765\% $$
+
+$$\left(\frac{1}{2}\right)^{20} \approx 9.5367 \cdot 10^{-7} \approx 0.00009536743\%$$
 
 That means that after 20 repetitions, we can pretty much guarantee that $B$ is telling the truth and that the balls are different colors.
 
