@@ -148,3 +148,54 @@ Peggy could cheat if she knew which question Victor was going to ask by giving h
 Because a dishonest Peggy would have to guess with a $50\%$ of being correct, every round Victor can be more sure that she is telling the truth.
 
 This goes back to the odds earlier. Thus completes our ZKP of the discrete log, Peggy can prove that she knows the value of $x$ that was used to create $y$ without revealing any information that wasn't already known.
+
+#### Example:
+Previously, Peggy and Victor agreed on the setup of:
+$$
+g = 3 \\
+p = 7
+$$
+With private secret:
+$$
+x = 5 \\
+$$
+Peggy gave Victor her public secret:
+$$
+y \equiv g^x \;\pmod{p} \\
+y \equiv 3^5 \;\pmod{7} \\
+y \equiv 243 \;\pmod{7} \\
+y = 5
+$$
+
+Later on, Peggy is trying to prove to Victor that she knows $x$ without revealing it.
+
+##### Round 1
+Peggy generates a random number $r$, lets say
+$$r = 11$$
+She computes $C$,
+$$
+C = g^r \;\pmod{p} \\
+C = 3^11 \;\pmod{7} \\
+C = 177147 \;\pmod{7} \\
+C = 5
+$$
+and gives it to Victor.
+
+If he asks for $r$, she gives it to him and he computes:
+$$
+C = g^{11} \;\pmod{p} \\
+C = 5
+$$
+
+If he asks for $(x + r) \bmod\;(p - 1)$ she gives:
+$$
+(x + r) \bmod\;(p - 1) \\
+(5 + 11) \bmod\;(2) \\
+(16) \bmod 2 \\
+0
+$$
+
+He calculates $C \cdot y$ and sees if it matches:
+$$
+C \cdot y = 5 \cdot 5
+$$
