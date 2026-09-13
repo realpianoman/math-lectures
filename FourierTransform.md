@@ -7,6 +7,7 @@
 
 ## The Fourier Transform
 It is:
+
 $$
 F(\omega) = \int_{-\infty}^{\infty}x(t)e^{-j \omega t}dt
 $$
@@ -29,7 +30,9 @@ $$
 Draw the circle to show that when you write $e^{i \theta}$ it represents the equivalent of $(\cos(\theta), \sin(\theta))$ but for the complex plane.
 
 We use
+
 $$e^{i \theta}$$
+
 as a shorthand way that compresses a complex set of points.
 
 

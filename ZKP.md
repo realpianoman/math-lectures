@@ -33,6 +33,7 @@ In this situation, $B$ wants to prove to $A$ that the two balls are different co
 The setup goes as follows, $A$ holds out one of the two balls in front. $B$ is allowed to look at it. $B$ then turns around, and $A$ is given the option to either swap the balls or not. He then shows the new (or old) ball and $B$ must state if they have swapped or not. From the perspective of $A$, if the balls are really different colors, it should be trivial for $B$ to tell every time. If not, $B$ is forced to make a guess, sporting $50\%$ odds of getting it right.
 
 One trial alone doesn't prove it but the odds can get low after stacking trials.
+
 $$
 \left(\frac{1}{2}\right) = 0.5 = 50\% \\
 \left(\frac{1}{2}\right)^4 = 0.0625 = 6.25\% \\
@@ -56,25 +57,32 @@ It must satisfy 3 things:
 Uses modular arithmetic
 
 Given a value $y$, a large prime $p$, and a generator $g$, Peggy wants to prove to Victor that she knows a value of $x$ such that:
+
 $$g^x \equiv y \;\pmod{p}$$
+
 This is useful because from a public value of $y$, only someone who knows $x$ can quickly compute that modulus.
 
 Note for this, the modulus only comes after the discrete log, that's why we use equivalent $\equiv$ instead of equals $=$.
 
 A simple discrete log example first:
+
 $$
 g = 3 \\
 p = 7 \\
 x = 5 \\
 $$
+
 We generate our public $y$ with the following:
+
 $$
 y \equiv g^x \;\pmod{p} \\
 y = 3^5 \;\pmod{7} \\
 y = 243 \;\pmod{7} \\
 y = 5
 $$
+
 We can now share this public key, for anyone dishonest to authenticate as me, they need to compute the value of $x$ that supports our statement:
+
 $$
 g^x \equiv y \;\pmod{7} \\
 3^x = 5 \;\pmod{7} \\
@@ -86,6 +94,7 @@ g^x \equiv y \;\pmod{7} \\
 \\
 3^5 = 243 \;\pmod{7} \equiv 5 \\
 $$
+
 And there we go, we were able to compute that $x = 5$
 
 This gets MUCH harder when our $p$ prime and $g$ generator are many digits long.
@@ -96,36 +105,45 @@ That means that proving you know the $x$ used to generate $y$ is the same thing 
 
 ### The Actual Thing
 Victor and Peggy have established the circumstances:
+
 $$
 g^x \equiv y \;\pmod{p}
 $$
+
 Where both people know $g$, $p$, and $y$, but only Peggy knows $x$.
 
 They go in rounds doing the following:
 Peggy generates a random number $r$. This is a temporary secret for this round. She then computes $C$ such that
+
 $$
 C = g^r \;\pmod{p}
 $$
+
 and sends the value of $C$ over to Victor. Victor then chooses one of two responses:
 1. Asking for r
 2. Asking for $(x + r) \bmod{\;(p - 1)}$
 
 #### In the first scenario:
 He can verify that Peggy is telling the truth by checking on his end that
+
 $$
 C = g^r \;\pmod{p}
 $$
 
 #### In the second scenario:
+
 $$
 s = (x + r) \bmod{\;(p - 1)}
 $$
 
 Victor can check that this was a real value of $x$ and $r$ by checking that:
+
 $$
 C \cdot y = g^s
 $$
+
 This works because:
+
 $$
 Cy = g^s \\
 = g^{(x + r) \bmod{\;(p - 1)}} \\
@@ -134,12 +152,17 @@ Cy = g^s \\
 $$
 
 When you have
+
 $$C = g^r \;\pmod{p}$$
+
 And
+
 $$y = g^x \;\pmod{p}$$
 
 Therefore if
+
 $$Cy = g^s \;\pmod{p}$$
+
 Peggy has successfully passed for this scenario.
 
 #### Important thing
@@ -151,15 +174,20 @@ This goes back to the odds earlier. Thus completes our ZKP of the discrete log, 
 
 #### Example:
 Previously, Peggy and Victor agreed on the setup of:
+
 $$
 g = 3 \\
 p = 7
 $$
+
 With private secret:
+
 $$
 x = 5 \\
 $$
+
 Peggy gave Victor her public secret:
+
 $$
 y \equiv g^x \;\pmod{p} \\
 y \equiv 3^5 \;\pmod{7} \\
@@ -171,23 +199,29 @@ Later on, Peggy is trying to prove to Victor that she knows $x$ without revealin
 
 ##### Round 1
 Peggy generates a random number $r$, lets say
+
 $$r = 11$$
+
 She computes $C$,
+
 $$
 C = g^r \;\pmod{p} \\
 C = 3^{11} \;\pmod{7} \\
 C = 177147 \;\pmod{7} \\
 C = 5
 $$
+
 and gives it to Victor.
 
 If he asks for $r$, she gives it to him and he computes:
+
 $$
 C = g^{11} \;\pmod{p} \\
 C = 5
 $$
 
 If he asks for $(x + r) \bmod\;(p - 1)$ she gives:
+
 $$
 (x + r) \bmod\;(p - 1) \\
 (5 + 11) \bmod\;(6) \\
@@ -196,10 +230,12 @@ $$
 $$
 
 He calculates $C \cdot y$ and sees if it matches:
+
 $$
 C \cdot y \equiv g^s \;\pmod{p} \\
 5 \cdot 5 \equiv 3^4 \;\pmod{7} \\
 25 \equiv 81 \;\pmod{7} \\
 4 = 4 \\
 $$
+
 Therefore, it has been proven true. They can repeat these rounds over and over and have a high likelihood that Peggy does truly know $x$.
