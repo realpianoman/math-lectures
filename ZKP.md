@@ -26,11 +26,11 @@ We take the page of Where's Waldo and you turn around, I take a big piece of car
 I can prove to you that I know where he is by moving the hole to only show Waldo, proving that I know he's here while giving you no information about where he is on the page (the whole page is covered).
 
 ### Two balls and the color-blind friend
-Lets take two people, we can call them \<take two names from people\>. $A$ is fully colorblind, he has no way to see color at all. $B$ has two balls, one of them is red while the other one is green. To $A$, the balls look identical, they have no way of telling them apart.
+Lets take two people, we can call them Peggy and Victor, Victor is fully colorblind, he has no way to see color at all. Peggy has two balls, one of them is red while the other one is green. To Victor, the balls look identical, he has no way of telling them apart.
 
-In this situation, $B$ wants to prove to $A$ that the two balls are different colors, without revealing what the two colors are and which one is which.
+In this situation, Peggy wants to prove to Victor that the two balls are different colors, without revealing what the two colors are and which one is which.
 
-The setup goes as follows, $A$ holds out one of the two balls in front. $B$ is allowed to look at it. $B$ then turns around, and $A$ is given the option to either swap the balls or not. He then shows the new (or old) ball and $B$ must state if they have swapped or not. From the perspective of $A$, if the balls are really different colors, it should be trivial for $B$ to tell every time. If not, $B$ is forced to make a guess, sporting $50\%$ odds of getting it right.
+The setup goes as follows, Victor holds out one of the two balls in front. Peggy is allowed to look at it. Peggy then turns around, and Victor is given the option to either swap the balls or not. He then shows the new (or old) ball and Peggy must state if they have swapped or not. From the perspective of Victor, if the balls are really different colors, it should be trivial for Peggy to tell if he did or did not swap every time. If not, Peggy is forced to make a guess, sporting $50\%$ odds of getting it right.
 
 One trial alone doesn't prove it but the odds can get low after stacking trials.
 
@@ -42,7 +42,7 @@ $$\left(\frac{1}{2}\right)^{10} = 0.0009765 \approx 0.09765\% $$
 
 $$\left(\frac{1}{2}\right)^{20} \approx 9.5367 \cdot 10^{-7} \approx 0.00009536743\%$$
 
-That means that after 20 repetitions, we can pretty much guarantee that $B$ is telling the truth and that the balls are different colors.
+That means that after 20 repetitions, we can pretty much guarantee that Peggy is telling the truth and that the balls are different colors.
 
 ## Definition of Zero Knowledge Proofs (Per Wiki)
 It must satisfy 3 things:
@@ -190,7 +190,7 @@ $$y = 5$$
 
 Later on, Peggy is trying to prove to Victor that she knows $x$ without revealing it.
 
-##### Round 1
+##### Each Round
 Peggy generates a random number $r$, lets say
 
 $$r = 11$$
