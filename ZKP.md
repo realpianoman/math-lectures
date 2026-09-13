@@ -67,34 +67,37 @@ Note for this, the modulus only comes after the discrete log, that's why we use 
 
 A simple discrete log example first:
 
-$$
-g = 3 \\
-p = 7 \\
-x = 5 \\
-$$
+$$g = 3 $$
+
+$$p = 7 $$
+
+$$x = 5 $$
 
 We generate our public $y$ with the following:
 
-$$
-y \equiv g^x \;\pmod{p} \\
-y = 3^5 \;\pmod{7} \\
-y = 243 \;\pmod{7} \\
-y = 5
-$$
+$$y \equiv g^x \;\pmod{p} $$
+
+$$y = 3^5 \;\pmod{7} $$
+
+$$y = 243 \;\pmod{7} $$
+
+$$y = 5$$
 
 We can now share this public key, for anyone dishonest to authenticate as me, they need to compute the value of $x$ that supports our statement:
 
-$$
-g^x \equiv y \;\pmod{7} \\
-3^x = 5 \;\pmod{7} \\
-\\
-3^1 = 3 \;\pmod{7} \equiv 3 \\
-3^2 = 9 \;\pmod{7} \equiv 2 \\
-3^3 = 27 \;\pmod{7} \equiv 6 \\
-3^4 = 81 \;\pmod{7} \equiv 4 \\
-\\
-3^5 = 243 \;\pmod{7} \equiv 5 \\
-$$
+$$g^x \equiv y \;\pmod{7} $$
+
+$$3^x = 5 \;\pmod{7} $$
+
+$$3^1 = 3 \;\pmod{7} \equiv 3 $$
+
+$$3^2 = 9 \;\pmod{7} \equiv 2 $$
+
+$$3^3 = 27 \;\pmod{7} \equiv 6 $$
+
+$$3^4 = 81 \;\pmod{7} \equiv 4 $$
+
+$$3^5 = 243 \;\pmod{7} \equiv 5 $$
 
 And there we go, we were able to compute that $x = 5$
 
@@ -107,18 +110,14 @@ That means that proving you know the $x$ used to generate $y$ is the same thing 
 ### The Actual Thing
 Victor and Peggy have established the circumstances:
 
-$$
-g^x \equiv y \;\pmod{p}
-$$
+$$g^x \equiv y \;\pmod{p}$$
 
 Where both people know $g$, $p$, and $y$, but only Peggy knows $x$.
 
 They go in rounds doing the following:
 Peggy generates a random number $r$. This is a temporary secret for this round. She then computes $C$ such that
 
-$$
-C = g^r \;\pmod{p}
-$$
+$$C = g^r \;\pmod{p}$$
 
 and sends the value of $C$ over to Victor. Victor then chooses one of two responses:
 1. Asking for r
@@ -127,30 +126,25 @@ and sends the value of $C$ over to Victor. Victor then chooses one of two respon
 #### In the first scenario:
 He can verify that Peggy is telling the truth by checking on his end that
 
-$$
-C = g^r \;\pmod{p}
-$$
+$$C = g^r \;\pmod{p}$$
 
 #### In the second scenario:
 
-$$
-s = (x + r) \bmod{\;(p - 1)}
-$$
+$$s = (x + r) \bmod{\;(p - 1)}$$
 
 Victor can check that this was a real value of $x$ and $r$ by checking that:
 
-$$
-C \cdot y = g^s
-$$
+$$C \cdot y = g^s$$
 
 This works because:
 
-$$
-Cy = g^s \\
-= g^{(x + r) \bmod{\;(p - 1)}} \\
-= g^{x + r} \\
-= g^x \cdot g^r \;\pmod{p}
-$$
+$$Cy = g^s$$
+
+$$= g^{(x + r) \bmod{\;(p - 1)}}$$
+
+$$= g^{x + r}$$
+
+$$= g^x \cdot g^r \;\pmod{p} $$
 
 When you have
 
@@ -176,25 +170,23 @@ This goes back to the odds earlier. Thus completes our ZKP of the discrete log, 
 #### Example:
 Previously, Peggy and Victor agreed on the setup of:
 
-$$
-g = 3 \\
-p = 7
-$$
+$$g = 3$$
+
+$$p = 7$$
 
 With private secret:
 
-$$
-x = 5 \\
-$$
+$$x = 5$$
 
 Peggy gave Victor her public secret:
 
-$$
-y \equiv g^x \;\pmod{p} \\
-y \equiv 3^5 \;\pmod{7} \\
-y \equiv 243 \;\pmod{7} \\
-y = 5
-$$
+$$y \equiv g^x \;\pmod{p}$$
+
+$$y \equiv 3^5 \;\pmod{7}$$
+
+$$y \equiv 243 \;\pmod{7}$$
+
+$$y = 5$$
 
 Later on, Peggy is trying to prove to Victor that she knows $x$ without revealing it.
 
@@ -205,38 +197,40 @@ $$r = 11$$
 
 She computes $C$,
 
-$$
-C = g^r \;\pmod{p} \\
-C = 3^{11} \;\pmod{7} \\
-C = 177147 \;\pmod{7} \\
-C = 5
-$$
+$$C = g^r \;\pmod{p}$$
+
+$$C = 3^{11} \;\pmod{7}$$
+
+$$C = 177147 \;\pmod{7}$$
+
+$$C = 5$$
 
 and gives it to Victor.
 
 If he asks for $r$, she gives it to him and he computes:
 
-$$
-C = g^{11} \;\pmod{p} \\
-C = 5
-$$
+$$C = g^{11} \;\pmod{p} $$
+
+$$C = 5$$
 
 If he asks for $(x + r) \bmod\;(p - 1)$ she gives:
 
-$$
-(x + r) \bmod\;(p - 1) \\
-(5 + 11) \bmod\;(6) \\
-(16) \bmod 6 \\
-4
-$$
+$$(x + r) \bmod\;(p - 1) $$
+
+$$(5 + 11) \bmod\;(6) $$
+
+$$(16) \bmod 6 $$
+
+$$4$$
 
 He calculates $C \cdot y$ and sees if it matches:
 
-$$
-C \cdot y \equiv g^s \;\pmod{p} \\
-5 \cdot 5 \equiv 3^4 \;\pmod{7} \\
-25 \equiv 81 \;\pmod{7} \\
-4 = 4 \\
-$$
+$$C \cdot y \equiv g^s \;\pmod{p} $$
+
+$$5 \cdot 5 \equiv 3^4 \;\pmod{7} $$
+
+$$25 \equiv 81 \;\pmod{7} $$
+
+$$4 = 4 $$
 
 Therefore, it has been proven true. They can repeat these rounds over and over and have a high likelihood that Peggy does truly know $x$.
