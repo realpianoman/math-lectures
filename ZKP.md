@@ -120,8 +120,10 @@ Peggy generates a random number $r$. This is a temporary secret for this round. 
 $$C = g^r \;\pmod{p}$$
 
 and sends the value of $C$ over to Victor. Victor then chooses one of two responses:
-1. Asking for r
+1. Asking for $r$
 2. Asking for $(x + r) \bmod{\;(p - 1)}$
+
+This uses Fermat's little theorem, can be simplified to $(x + r)$, for our purposes.
 
 #### In the first scenario:
 He can verify that Peggy is telling the truth by checking on his end that
