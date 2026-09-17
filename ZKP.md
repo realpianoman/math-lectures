@@ -5,7 +5,9 @@
 2. Why use them/examples of uses
 3. Abstract examples explained
 4. ZKP Definition
-5. Practical math examples
+5. Quick explanation of modular arithmetic
+6. Explination of the Discrete Log and it's power for our situation
+7. Discrete Log ZKP
 
 
 ## What is a ZKP?
@@ -56,6 +58,10 @@ It must satisfy 3 things:
 ## Math Example:
 ### Discrete Log of a Given Value:
 Uses modular arithmetic
+
+#### Modular Arithmetic is like a clock, it wraps around
+
+$$14 \;\pmod{12} = 2$$
 
 Given a value $y$, a large prime $p$, and a generator $g$, Peggy wants to prove to Victor that she knows a value of $x$ such that:
 
