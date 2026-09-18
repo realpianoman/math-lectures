@@ -78,3 +78,5 @@ F(x) = \int_{-\infty}^{\infty}f(t)e^{-2 \pi i x t}dt
 $$
 
 This is saying get the sum of all of them divided by the amount from $-\infty$ to $\infty$, which each of those values being points in the complex plane that are by the frequency of $xt$ and the magnitude of $t$, meaning that when $x$ lines up with a frequency in the function $f$, they sync up and end up having higher value in the Fourier Transform.
+
+These can be reflected in patterns as shown in videos like those by 3b1b
