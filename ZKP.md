@@ -46,7 +46,7 @@ $$\left(\frac{1}{2}\right)^{20} \approx 9.5367 \cdot 10^{-7} \approx 0.000095367
 
 That means that after 20 repetitions, we can pretty much guarantee that Peggy is telling the truth and that the balls are different colors.
 
-## Definition of Zero Knowledge Proofs (Per Wiki)
+## *Definition of Zero Knowledge Proofs (Per Wiki)*
 It must satisfy 3 things:
 1. **Completeness**:
     - if the statement is true, then an honest verifier (that is, one following the protocol properly) will be convinced of this fact by an honest prover.
