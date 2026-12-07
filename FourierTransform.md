@@ -53,7 +53,7 @@ $$
 Now we plug in $i \theta$ for x in $e^x$:
 
 $$
-e^{i \theta} = \frac{i^0 \theta^0}{0!} + \frac{i^1 \theta^1}{1!} + \frac{i^2 \theta^2}{2!} + \frac{i^3 \theta^3}{3!} + \frac{i^4 \theta^4}{4!} + \frac{i^5 \theta^5}{5!} \cdot\cdot\cdot
+e^{i \theta} = \frac{i^0 \theta^0}{0!} + \frac{i^1 \theta^1}{1!} + \frac{i^2 \theta^2}{2!} + \frac{i^3 \theta^3}{3!} + \frac{i^4 \theta^4}{4!} + \frac{i^5 \theta^5}{5!} \cdots
 $$
 
 Remembering the cycle of $i^n$:
@@ -70,13 +70,13 @@ $$
 We get:
 
 $$
-e^{i \theta} = 1 + i\frac{\theta^1}{1!} - \frac{\theta^2}{2!} - i\frac{\theta^3}{3!} + \frac{\theta^4}{4!} + i\frac{\theta^5}{5!} \cdot\cdot\cdot
+e^{i \theta} = 1 + i\frac{\theta^1}{1!} - \frac{\theta^2}{2!} - i\frac{\theta^3}{3!} + \frac{\theta^4}{4!} + i\frac{\theta^5}{5!} \cdots
 $$
 
 Factoring out $i$:
 
 $$
-e^{i \theta} = (1 - \frac{\theta^2}{2!} + \frac{\theta^4}{4!} \cdot\cdot\cdot) + i(\frac{\theta^1}{1!} - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} \cdot\cdot\cdot)
+e^{i \theta} = (1 - \frac{\theta^2}{2!} + \frac{\theta^4}{4!} \cdots) + i(\frac{\theta^1}{1!} - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} \cdots)
 $$
 
 Which is simply:
