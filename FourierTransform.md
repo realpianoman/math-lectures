@@ -89,9 +89,11 @@ $$
 Fourier states that any function can be made from the sum of $\sin$ waves. Our goal is to find the frequencies of the $\sin$ waves that will build to our original function, $f(x)$. 
 
 Review the structure of a $\sin$ wave:
+
 $$
 y = a \cdot \sin(fx + h) + k
 $$
+
 Where
 $y$ is our result
 $a$ is our amplitude
