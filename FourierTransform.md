@@ -35,6 +35,50 @@ $$e^{i \theta}$$
 
 as a shorthand way that compresses a complex set of points easily.
 
+### How this is derived:
+Write out the MacLaurin/Taylor Series (at $x=0$) for $e^x$, $\sin$, and $\cos$:
+$$
+e^x = \frac{x^0}{0!} + \frac{x^1}{1!} + \frac{x^2}{2!} + \frac{x^3}{3!} + \frac{x^4}{4!} + \frac{x^5}{5!} \cdot\cdot\cdot
+$$
+PLACEHOLDER for ..., fix later
+
+$$
+\sin(x) = \frac{x^1}{1!} - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!} + \frac{x^9}{9!} \cdot\cdot\cdot
+$$
+
+$$
+\cos(x) = \frac{x^0}{0!} - \frac{x^2}{2!} + \frac{x^4}{4!} - \frac{x^6}{6!} + \frac{x^8}{8!} \cdot\cdot\cdot
+$$
+
+Now we plug in $i \theta$ for x in $e^x$:
+$$
+e^{i \theta} = \frac{i^0 \theta^0}{0!} + \frac{i^1 \theta^1}{1!} + \frac{i^2 \theta^2}{2!} + \frac{i^3 \theta^3}{3!} + \frac{i^4 \theta^4}{4!} + \frac{i^5 \theta^5}{5!} \cdot\cdot\cdot
+$$
+Remembering the cycle of $i^n$:
+$$
+i^0 = 1 \\
+i^1 = i \\
+i^2 = -1 \\
+i^3 = -i \\
+i^4 = 1 \\
+i^5 = i
+$$
+
+We get:
+$$
+e^{i \theta} = 1 + i\frac{\theta^1}{1!} - \frac{\theta^2}{2!} - i\frac{\theta^3}{3!} + \frac{\theta^4}{4!} + i\frac{\theta^5}{5!} \cdot\cdot\cdot
+$$
+
+Factoring out $i$:
+$$
+e^{i \theta} = (1 - \frac{\theta^2}{2!} + \frac{\theta^4}{4!} \cdot\cdot\cdot) + i(\frac{\theta^1}{1!} - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} \cdot\cdot\cdot)
+$$
+
+Which is simply:
+$$
+e^{i \theta} = \cos(\theta) + i \sin(\theta)
+$$
+
 ## Other Prerequisites
 Fourier states that any function can be made from the sum of $\sin$ waves. Our goal is to find the frequencies of the $\sin$ waves that will build to our original function, $f(x)$. 
 
@@ -71,7 +115,7 @@ $$
 e^{-2 \pi i x}
 $$
 
-When we multiply (in the integral so its not really multiplication of the two), we get the Fourier Transform:
+When we multiply, we get the Fourier Transform:
 
 $$
 F(x) = \int_{-\infty}^{\infty}f(t)e^{-2 \pi i x t}dt
